@@ -1,12 +1,111 @@
-# React + Vite
+# TasteMind AI - Recipe Finder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Chef Icon](chef-claude-icon.png)
 
-Currently, two official plugins are available:
+## Project Overview
+**TasteMind AI** is an AI-powered recipe generator that helps users create delicious recipes based on available ingredients. It uses **Hugging Face’s Mixtral model** to generate recipe instructions dynamically. The project includes a **fullstack setup** with a Node.js backend and a React frontend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## Tech Stack
+- **Backend:** Node.js, Express
+- **Frontend:** React, Vite
+- **AI Model:** Hugging Face Inference API (`mistralai/Mixtral-8x7B-Instruct-v0.1`)
+- **Other Tools:** JavaScript, CSS, HTML, CORS, dotenv
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Features
+- Enter a list of ingredients to get a **custom recipe**.  
+- Recipe includes:
+  - Title  
+  - Ingredients list  
+  - Step-by-step instructions  
+- Fully **dynamic and interactive** frontend.  
+- Backend handles AI requests securely using `.env` for API keys.  
+
+---
+
+## 📂 Project Structure
+```bash
+Recipe Finder/
+│
+├─ server/ # Backend server
+│ ├─ server.js
+│ ├─ package.json
+│ └─ package-lock.json
+│
+├─ src/ # React frontend
+│ ├─ App.jsx
+│ ├─ components/
+│ ├─ index.jsx
+│ └─ styles/
+│
+├─ public/ # Static files
+├─ .gitignore
+├─ README.md
+└─ package.json
+
+---
+
+## Setup & Installation
+
+### 1. Clone the repository
+
+git clone https://github.com/alwar123/TasteMind-AI.git
+cd "Recipe Finder"
+2. Backend Setup
+bash
+Copy code
+cd server
+npm install
+Create a .env file inside server/:
+
+ini
+Copy code
+HF_ACCESS_TOKEN=your_huggingface_api_token
+PORT=5000
+3. Run Backend Server
+bash
+Copy code
+npm run dev
+Server runs at: http://localhost:5000
+
+4. Frontend Setup
+bash
+Copy code
+cd ..
+npm install
+5. Run Frontend
+bash
+Copy code
+npm run dev
+Frontend runs at: http://localhost:5173 (Vite default)
+
+ API Usage
+Endpoint: POST /api/recipe
+Request Body:
+
+json
+Copy code
+{
+  "ingredients": ["tomato", "cheese", "basil"]
+}
+Response Example:
+
+json
+Copy code
+{
+  "recipe": "Title: Cheesy Tomato Basil Pasta\nIngredients: ...\nInstructions: ..."
+}
+ How It Works
+Frontend collects ingredients from the user.
+
+Backend sends the request to Hugging Face AI model.
+
+AI returns a recipe with title, ingredients, and step-by-step instructions.
+
+Frontend displays the recipe dynamically.
+
+
+
