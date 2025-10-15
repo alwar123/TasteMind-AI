@@ -1,0 +1,21 @@
+{
+  "name": "chef-clade-server",
+  "version": "1.0.0",
+  "description": "Express server for generating recipes using Hugging Face",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "@huggingface/inference": "^4.11.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0"
+  }
+  ,
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
